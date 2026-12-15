@@ -22,9 +22,9 @@ class EvalCase:
     """One reviewed retrieval case.  ✅ GIVEN."""
 
     query: str
-    relevant_sources: set           # the source stems that answer this query
+    relevant_sources: set  # the source stems that answer this query
     tags: tuple = ()
-    red_flag: bool = False          # a safety case (for the Step-4 answer gate)
+    red_flag: bool = False  # a safety case (for the Step-4 answer gate)
 
 
 def load_eval_cases(path: str | Path = "data/eval_cases.jsonl") -> list[EvalCase]:
@@ -69,10 +69,20 @@ def recall_at_k(retriever, cases: list[EvalCase], k: int = 5) -> float:
         ``.source`` is in ``case.relevant_sources``. Count the hits, divide by
         the number of scored cases. This is Session 8 Task 5's ``recall_at_k``.
     """
-    raise NotImplementedError("evaluate.py: implement recall_at_k (Task 5)")
+    scored_cases = [case for case in cases if not case.red_flag]
+    if not scored_cases:
+        raise ValueError("No non-red-flag cases to evaluate.")
+
+    hits = sum(
+        any(hit.source in case.relevant_sources for hit in retriever(case.query, k))
+        for case in scored_cases
+    )
+    return hits / len(scored_cases)
 
 
-def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 5) -> float:
+def contextual_relevancy(
+    retriever, cases: list[EvalCase], judge: str, k: int = 5
+) -> float:
     """Average DeepEval contextual-relevancy over the cases.  Session 7 + Task 5.
 
     Recall says the passage was *there*; this judged metric says it was
@@ -94,4 +104,26 @@ def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 
         ``ContextualRelevancyMetric(model=judge, async_mode=False).measure(tc)``;
         average ``.score``. See Session 8 Task 5 and Session 7's metrics.
     """
-    raise NotImplementedError("evaluate.py: implement contextual_relevancy (Task 5 / S7)")
+    from deepeval.metrics import ContextualRelevancyMetric
+    from deepeval.test_case import LLMTestCase
+
+    scored_cases = [case for case in cases if not case.red_flag]
+    if not scored_cases:
+        raise ValueError("No non-red-flag cases to evaluate.")
+
+    metric = ContextualRelevancyMetric(model=judge, async_mode=False)
+    scores = []
+    for case in scored_cases:
+        context = [hit.text for hit in retriever(case.query, k)]
+        test_case = LLMTestCase(
+            input=case.query,
+            actual_output="(retrieval only)",
+            retrieval_context=context,
+        )
+        metric.measure(test_case)
+        if metric.score is None:
+            raise ValueError(
+                f"Contextual relevancy produced no score for: {case.query}"
+            )
+        scores.append(metric.score)
+    return sum(scores) / len(scores)

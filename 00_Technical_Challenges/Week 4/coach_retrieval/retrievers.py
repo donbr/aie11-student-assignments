@@ -94,7 +94,21 @@ def build_bm25_retriever(corpus: list[Document]) -> Retriever:
         way you tokenize the query (lowercase word split is fine). ``get_scores``
         returns a score per chunk; take the top k. This is Session 8 Task 2.
     """
-    raise NotImplementedError("retrievers.py: implement build_bm25_retriever (Task 2)")
+    from rank_bm25 import BM25Okapi
+
+    index = BM25Okapi([doc.text.lower().split() for doc in corpus]) if corpus else None
+
+    def retrieve(query: str, k: int = 5) -> list[RetrievedDocument]:
+        if index is None or k <= 0:
+            return []
+        scores = index.get_scores(query.lower().split())
+        order = np.argsort(-scores, kind="stable")[:k]
+        return [
+            RetrievedDocument(corpus[i].id, corpus[i].text, float(scores[i]), corpus[i].source)
+            for i in order
+        ]
+
+    return retrieve
 
 
 def build_hybrid_retriever(dense: Retriever, bm25: Retriever, rrf_k: int = 60) -> Retriever:
@@ -118,7 +132,22 @@ def build_hybrid_retriever(dense: Retriever, bm25: Retriever, rrf_k: int = 60) -
         add ``1 / (rrf_k + rank)`` (rank starting at 1) across the lists it
         appears in; sort by the summed weight and keep the top k. This is Task 3.
     """
-    raise NotImplementedError("retrievers.py: implement build_hybrid_retriever (Task 3)")
+    def retrieve(query: str, k: int = 5) -> list[RetrievedDocument]:
+        if k <= 0:
+            return []
+        scores: dict[str, float] = {}
+        documents: dict[str, RetrievedDocument] = {}
+        for ranking in (dense(query, k * 2), bm25(query, k * 2)):
+            for rank, hit in enumerate(ranking, start=1):
+                documents[hit.id] = hit
+                scores[hit.id] = scores.get(hit.id, 0.0) + 1 / (rrf_k + rank)
+        ranked_ids = sorted(scores, key=scores.get, reverse=True)[:k]
+        return [
+            RetrievedDocument(documents[id].id, documents[id].text, scores[id], documents[id].source)
+            for id in ranked_ids
+        ]
+
+    return retrieve
 
 
 def build_rerank_retriever(base: Retriever, reranker, candidate_k: int = 20) -> Retriever:
@@ -144,4 +173,17 @@ def build_rerank_retriever(base: Retriever, reranker, candidate_k: int = 20) -> 
         per candidate; ``numpy.argsort(-scores)[:k]`` gives the winners. The
         reranker is stage two - never run it over the whole corpus. This is Task 4.
     """
-    raise NotImplementedError("retrievers.py: implement build_rerank_retriever (Task 4)")
+    def retrieve(query: str, k: int = 5) -> list[RetrievedDocument]:
+        if k <= 0:
+            return []
+        pool = base(query, candidate_k)
+        if not pool:
+            return []
+        scores = np.asarray(reranker.predict([[query, hit.text] for hit in pool]))
+        order = np.argsort(-scores, kind="stable")[:k]
+        return [
+            RetrievedDocument(pool[i].id, pool[i].text, float(scores[i]), pool[i].source)
+            for i in order
+        ]
+
+    return retrieve

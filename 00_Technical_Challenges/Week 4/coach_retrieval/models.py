@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-COACH_MODEL = "gpt-5.6-sol"
-JUDGE_MODEL = "gpt-5-mini"
+COACH_MODEL = "gpt-6.2-sol"
+JUDGE_MODEL = "gpt-6.1-terra"
 EMBED_MODEL = "text-embedding-3-small"
 
 
