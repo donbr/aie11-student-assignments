@@ -1,170 +1,408 @@
-# Week 5 · AIE11 Certification Challenge
+<div align="center">
+  <img
+    src="https://github.com/AI-Maker-Space/LLM-Dev-101/assets/37101144/d1343317-fa2f-41e1-8af1-1dbb18399719"
+    width="200"
+    alt="AI Makerspace logo"
+  />
+  <h1>The AI Engineering Bootcamp Certification Challenge</h1>
+  <p><strong>Build 🏗️, ship 🚢, and share 🚀 an end-to-end agentic RAG application for a user and problem of your choosing, then evaluate 📊 and improve 📈 it with evidence, not a vibe.</strong></p>
+</div>
 
-**NOTE:** an early draft
+---
 
-*A peer-support guide for choosing, building, evaluating, and explaining your AI product*
+**Due: 4:00 PM ET, Wednesday, December 23**
 
-**Start here.** Pick one person you can talk to. Ask them to walk you through the last time they did a frustrating task. Write down what they started with, where they got stuck, and what they needed at the end. Save one real question from that conversation, with any sensitive details removed. You now have the beginnings of a product and your first test case.
+**Submit here:** [Certification Challenge submission channel (Maven)](https://maven.com/aimakerspace/ai-eng-bootcamp/11/channel?channelId=15e5457d-a852-4bc6-a673-ea2d60a51ba7)
 
-> **What AIE11 confirms**
->
-> The [course syllabus](https://docs.google.com/document/d/1onNOmjOdn7NlWGhzbdU82X7vbd4XdXUoE22i5ymHgcc/edit?tab=t.0) says certification requires completing all weekly technical challenges and passing the final challenge. Week 5 asks you to complete *Getting to Concreteness*, identify a user and their current workflow, define measurable success and constraints, and scope the smallest useful end-to-end product.
->
-> **How to use this guide**
->
-> The seven tasks and suggested evidence below adapt a previous cohort's challenge. Follow the official AIE11 brief and rubric for grading and submission rules. Check the deadline, submission channel, required features, hosting, access permissions, and video format with course staff before committing to a stack or recording your demo.
+> **TL;DR:** Pick a user and a workflow worth automating. Build an agentic RAG application that solves it, deploy it to a public endpoint, evaluate it, improve it with evidence, and get it ready for someone else to run. Real users and real business value are encouraged, but not required.
 
-[Reuse earlier work](#reuse-earlier-work) · [Scope your project](#getting-to-concreteness) · [Work through seven tasks](#seven-tasks) · [Plan your build](#plan-your-build) · [Prepare your demo](#prepare-your-demo) · [Final checklist](#final-checklist)
+### What to Submit 
 
-## Reuse earlier work
+1.  Post a link to a public (or otherwise shared) **GitHub repo** containing:
 
-Open your four completed decision logs. Pick one decision you would make again and one you would revisit for a different user or corpus. The reasons behind those choices are useful even if you start a fresh repo.
+   
+   - **A written document** (your repo's `README.md` or a Word doc) addressing every deliverable in [Tasks 1–7](#how-the-challenge-is-structured)
 
-| Revisit | What you can bring forward | Ask yourself |
-| --- | --- | --- |
-| [Week 1 · Retrieval](../Week%201/README.md) · [Decisions](../Week%201/DECISIONS.md) | Chunking, embeddings, a simple baseline, and questions that broke it | What information did a failed search leave out? |
-| [Week 2 · Agentic search](../Week%202/README.md) · [Decisions](../Week%202/DECISIONS.md) | Tool selection, a FastAPI response with sources and a trace, and a frontend | When should the agent search, ask for clarification, or stop? |
-| [Week 3 · Agent harness](../Week%203/README.md) · [Decisions](../Week%203/DECISIONS.md) | Planning, delegation, and memory across conversations | What should survive a restart? What should stay private? |
-| [Week 4 · Evaluation and retrieval](../Week%204/README.md) · [Decisions](../Week%204/DECISIONS.md) | Reviewed test cases, retrieval comparisons, and a measured change | Would the same retriever win on my new data? |
+   - **All relevant code**, including your evaluation harness and `AGENTS.md`
 
-The Pocket Wellness Coach appears throughout as an example. Apply the questions to your own project. Choose features because they help your user or satisfy the current brief. You can leave unrelated features out.
+2.  Post a link to a public endpoint with your final application, able to run from a browser on a laptop or phone.
 
-## Getting to Concreteness
+3.  Post  **A Loom video of 10 minutes or less** with a live demo of your application
 
-Use these prompts alongside the Session 9 exercise. If you're deciding between ideas, favor one where you can reach a user, access representative data with permission, and recognize a good result.
+### How It's Graded
 
-- **User and moment.** Who is doing the work? What triggered their last attempt?
-- **Current workflow.** What do they open, search, compare, or copy? Where do they lose time or make mistakes?
-- **Smallest useful outcome.** What single result would let them take their next step? What can wait?
-- **Success.** How often do they succeed today, or how long does it take? What improvement would matter to them? How will you check?
-- **Constraints.** What limits apply to data access, cost, response time, or mistakes? When should a person review the result?
+**Each of the seven tasks must be completed fully to receive a passing grade.** A strong submission in one task does not make up for a missing one in another.
 
-For example, “build a better wellness coach” leaves you guessing what to test. A learner who keeps leaving a plan to look up unfamiliar abbreviations has a smaller, observable problem. Watch how they find a definition today. Could they find and verify it faster inside the plan? That question gives you a way to judge the product.
+Completed fully means:
 
-## Seven tasks
+- **Every required deliverable is present.** Each numbered item in a task is addressed, and every question is answered.
+- **Claims are backed by evidence.** Diagrams, traces, eval results, and tables are included, not just described.
+- **It runs.** Your application is live at a public endpoint and works on phone and laptop.
+- **The numbers are real.** Your eval results come from your actual application and dataset.
 
-### 1. Define the problem, audience, and scope
+Each task lists its **Required** deliverables and its **Optional** ones. Optional items are not required to pass. They're strictly for glory and street cred.
 
-Write one sentence describing the difficulty without naming a technology. In a paragraph or two, explain who experiences it, what they do today, and why that falls short. Sketch the current workflow, marking the tools, handoffs, and slow or error-prone steps.
+---
 
-**Save** the problem statement, current workflow diagram, and a short list of user questions paired with expected outcomes. Include an ordinary request, an ambiguous one, and one the available data cannot answer.
+## Overview
 
-**Check** — Would your user recognize their day in this description? If every question assumes success, what would a responsible failure look like?
+The Certification Challenge is the final Technical Challenge of The AI Engineering Bootcamp.
 
-### 2. Propose a solution
+You started this course by completing [The AI Engineer Challenge](https://github.com/AI-Maker-Space/The-AI-Engineer-Challenge), where you built and deployed an end-to-end application: frontend, backend, and a public URL.
 
-Describe your proposed solution in one sentence. Use these three views to explain it to a teammate. The first is the sketch you made in Task 1.
+Since then, we've focused on the backend of AI. Over the past four weeks, you've built RAG from scratch, agent harnesses, agentic search, deep agents with memory and subagents, and the evaluation infrastructure to tell whether any of it works.
 
-| Diagram | Question it answers | What to show |
-| --- | --- | --- |
-| Current workflow | How does the person do this today? | Steps, documents, tools, and friction before your app exists |
-| Infrastructure | What runs where? | Interface, service, model, storage, tools, evaluation, and connections between them |
-| Agent workflow | What happens during one request? | Input, decision points, retrieval or tool calls, fallback, human review where needed, and output |
+This challenge requires both. The end-to-end skills from The AI Engineer Challenge are what get your application in front of a user, so dust them off. Put them together with everything since, and you have what you need to build, ship, and share a production AI application end to end.
 
-**Save** the two new diagrams, a short walkthrough of one request, and one sentence per component explaining the choice. Revisit Week 2 for tool routing and Week 3 for memory. If you add memory, describe how a user corrects an outdated preference.
+The Certification Challenge is where you put all of it together, on a problem of your choosing.
 
-**Check** — Trace a request that fails. Can you point to where the app detects the failure and what the user sees? A diagram of vendor logos alone won't tell you.
+We've structured it the way we see real AI engineering engagements play out in industry in 2026:
 
-### 3. Choose and prepare your data
+**Problem —> Design —> Data —> Build —> Evaluate —> Improve —> Hand off**
 
-For each document collection or external API, record its origin, permitted use, freshness, and role. Decide which questions need your corpus and which need current information from a tool. Explain how you handle conflicting or missing sources.
+You'll own every step.
 
-**Save** a source inventory and your initial chunking strategy. Show one representative chunk and explain why its boundaries preserve the context a user needs. For the coach, inspect whether a glossary term stays with its definition.
+This isn't just our take. Anthropic recently published how its own forward deployed engineers take an agent from idea to production: [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents). I'd recommend reading it before you start.
 
-**Check** — Run a Week 1 search and read the returned text. Could a person answer from that text alone? If the answer spans two chunks, investigate the split before rewriting your prompt.
+Their view of the world is five phases:
 
-### 4. Build one complete user journey
+**Prioritize —> Discover & Design —> Build, Evaluate & Prove —> Go Live —> Sustain**
 
-Connect a real input to a useful output through the simplest working path. For retrieval-augmented generation (RAG), start with a question, retrieve a passage, and generate an answer whose source the user can inspect. Then connect the interface and any required tools. The Week 2 service and frontend are useful references.
+The Certification Challenge maps directly onto the first three phases, which is where the core engineering happens. Going live and sustaining an agent in a real enterprise is beyond the scope of a certification, but [Task 7](#task-7) asks you to consider exactly what it would take.
 
-**Save** a runnable baseline, setup instructions, an example request and response, and a way for a reviewer to try it. Record the version you plan to evaluate. If hosting is required, test the deployed app early from a fresh browser session.
+| Anthropic phase | What it involves | Where it shows up in The AIE Bootcamp Certification Challenge |
+|---|---|---|
+| **1. Prioritize** | Decide whether a use case is actually agent-shaped, or whether something simpler would do, and whether it's ready to build | [Task 1](#task-1) (problem and user), [Task 2](#task-2) (workflow vs. agent) |
+| **2. Discover & Design** | Work with subject matter experts, capture requirements, design the agent and its tools, and agree on acceptance criteria up front | [Task 1](#task-1) (success criteria, *Optional* real-world validation), [Task 2](#task-2) (agent harness), [Task 3](#task-3) (data) |
+| **3. Build, Evaluate & Prove** | Build a day-zero prototype, create evals, read traces and fix the most common failures, then prove it on real work | [Task 4](#task-4) (build), [Task 5](#task-5) (evals), [Task 6](#task-6) (improve), [Task 7](#task-7) (production readiness) |
+| **4. Go Live** | Make a go/no-go call based on evidence against the agreed criteria | [Task 7](#task-7) (*Optional* stakeholder readout) |
+| **5. Sustain** | Roll out in phases, name an owner, keep running evals on every change | [Task 7](#task-7) (next steps), [Task 6](#task-6) (*Optional* automated evals) |
 
-**Check** — Can someone else complete the task without your terminal open? Try a missing source or unavailable tool. A successful notebook run can hide a broken connection between the interface and service.
+---
 
-### 5. Establish a baseline
+## The Landscape of AI Engineering
 
-Turn the questions from Task 1 into a reviewed test set. For each case, record the expected behavior and any supporting sources. See the [Week 4 cases](../Week%204/data/eval_cases.jsonl) for a compact example. If you generate questions, review them for realism and verify the expected answers.
+There are two main roles for you to choose between in the market today that matter most for teams shipping agentic AI in production: the **AI Engineer (AIE)** and the **Forward Deployed Engineer (FDE)**.
 
-Choose measures that help you locate failures. For the coach question “What does DOMS mean?” you might check three different things.
+They overlap heavily. The difference is in the questions each one owns.
 
-| Layer | What to check |
-| --- | --- |
-| Retrieval | Did the glossary appear in the top *k* results? Recall@k measures the fraction of known relevant items retrieved in those results. |
-| Answer | Did the response explain the term accurately using that source? Inspect an answer alongside the source to check the judge's verdict. |
-| Product | Could the learner verify the definition and return to their plan? Compare task completion or time with the original workflow. |
+| | **AI Engineer** | **Forward Deployed Engineer** |
+|---|---|---|
+| Owns the question | *How should we build, evaluate, and improve this?* | *What should we build, for whom, and why?* |
+| Responsible for | Harness, retrieval, memory, evals, deployment | Discovery, scoping, success criteria, stakeholder trust, adoption |
+| Measured by | Quality, reliability, cost, latency | Outcomes that flow down to the customer's bottom line |
 
-**Save** the test set, repeatable evaluation instructions, baseline results, and a short interpretation of the main failures. [Session 7](../../07_Evals_And_Error_Analysis/README.md) covers error analysis and introduces checking a judge against human scores. DeepEval is one option for repeatable checks.
+The best engineers can do both.
 
-**Check** — Could a correct passage still lead to a poor answer? Read a failure trace before choosing a fix. Label any product outcome you haven't tested with users as an open question.
+In this challenge, the AIE work is required. The FDE work, meaning validating your idea with real people and tying it to real business value, is **Optional**. A specific, well-described user persona is enough for certification.
 
-### 6. Improve and compare
+*Caveat:* If you can get in front of someone who actually has the problem you're solving, you should. A 20-minute conversation will often change what you build.
 
-Choose a failure you can reproduce. Write down why a change should help before running it. For example, if dense retrieval misses exact abbreviations, compare it with keyword or hybrid retrieval. [Session 8](../../08_Improving_Retrieval_Pipelines_GraphRAG/README.md) also covers reranking.
+---
 
-Then try a separate change elsewhere in the application, such as how the agent handles missing evidence. Change one thing per comparison. Keep the test cases, scoring rules, and unrelated settings fixed. Record which version each experiment builds on.
+## Setting Expectations
 
-| Version | Change and hypothesis | Cases and metric | Result | Cost or latency | Regression or remaining failure |
-| --- | --- | --- | --- | --- | --- |
-| Baseline | | | | | |
-| Retrieval experiment | | | | | |
-| Second experiment | | | | | |
+In all previous cohorts, the average completion time for this challenge has been **20–30 hours**.
 
-**Save** the comparison table, one before-and-after response to the same question, and your decision. Use the weekly log prompts *What changed? Why? What would change my mind?*
+That's a real investment. It's also worth considering what you're actually doing: scoping a problem, building a solution to a specific pain point, engineering it for production from day one, and proving it works with data.
 
-**Check** — Did the change help the cases you targeted? Did anything get worse? If the baseline wins, keep the result, explain the tradeoff, and describe what you would test next. Avoid claiming improvement from one handpicked example.
+In our view, this is the kind of pilot project a solo consultant or FDE should be charging **$5–20k** for. And it's the kind of work that gets faster with every shot on goal.
 
-### 7. Reflect and choose the next step
+[Certified AI Engineers](https://aimakerspace.io/graduates/) are at the top of hiring lists across our network. We've helped graduates fill their plates with project work, and we've helped certified founders build out their teams.
 
-Return to the success criterion from Session 9. Explain what the evidence supports, what remains uncertain, and which parts you would keep, change, or remove for a future demo.
+What are your goals for 2027? How can you build, ship, and share your way toward them?
 
-**Save** a short reflection tying the next experiment to a specific failure or user observation.
+This project is your proof of work.
 
-**Check** — If you had one more afternoon, what would you test, and what result would make you change direction? A prioritized question is more useful than a list of extra features.
+---
 
-## Plan your build
+## How the Challenge Is Structured
 
-| Milestone | Move on when you can… |
-| --- | --- |
-| Scope | Describe one user, one task, and how you'll recognize success. |
-| Baseline | Run one request end to end and reproduce a failure. |
-| Evaluation | Rerun a small set of cases and explain a score by inspecting a trace. |
-| Improvement | Compare versions fairly and justify the one you kept. |
-| Handoff | Watch someone else follow your instructions and try the product. |
+Each task maps to a phase of a real deployment.
 
-If time gets tight, trim optional features first. Protect time for evaluation, a clean run, and the demo.
+| Phase | Task | Primary role |
+|---|---|---|
+| 🔍 Discover | [1. Problem, User & Success Criteria](#task-1) | FDE |
+| 🧠 Design | [2. The Agent Harness](#task-2) | FDE + AIE |
+| 🗂️ Data | [3. Context & Data Strategy](#task-3) | AIE |
+| 🏗️ Build | [4. End-to-End Agentic Prototype](#task-4) | AIE |
+| 📊 Evaluate | [5. Error Analysis & Evals](#task-5) | AIE |
+| 📈 Improve | [6. Evidence-Driven Iteration](#task-6) | AIE |
+| 🚀 Hand off | [7. Production Readiness](#task-7) | FDE + AIE |
 
-## Prepare your demo
+Every task is laid out the same way: **Hints** to get you started (where there are any), **Required** deliverables you must complete to pass, and **Optional** items if you want to go further.
 
-1. **Introduce the user.** Show the step that causes trouble today and define success.
-2. **Run a real request.** Let the viewer see the input, the result, and how the user can verify it.
-3. **Explain one decision.** Follow the request through the workflow diagram. Show a source or tool call that mattered.
-4. **Show the evidence.** Compare the baseline with your chosen version. Explain one failure that remains and what you would do next.
+---
 
-Rehearse with sample data. Hide keys, private traces, and personal information. Open the recording and project links with the same access a reviewer will have.
+<a id="task-1"></a>
 
-### If you get stuck
+## Task 1: 🔍 Discover — Problem, User & Success Criteria
 
-| Symptom | First check |
-| --- | --- |
-| The answer sounds plausible but is wrong | Read the retrieved passages. If evidence is missing, inspect retrieval. If it's present, inspect how the answer used it. |
-| The agent keeps calling tools | Follow one Week 2 trace. Identify what should have ended the loop. |
-| Memory works only in the original chat | Repeat the Week 3 restart test and check which state survives. |
-| The score rose but users still struggle | Compare the metric with the task you observed in Session 9. Inspect cases where they disagree. |
-| A reviewer can't run the app | Try the documented setup in a clean environment and check configuration names, data paths, and permissions. |
+Every good AI application starts with the same question: *what should we build and why?*
 
-When asking a peer for help, share one sanitized input, what you expected, what happened, and the smallest trace or comparison that shows the problem.
+To answer it, you first must articulate a problem more specific than "help people be more productive." Who has it? What are they trying to do? How would you know if you solved it?
 
-## Final checklist
+**Hints**
 
-**Historical context.** The earlier cohort used a 100-point rubric and asked for a browser-based agentic retrieval app with memory, an LLM gateway, students' own data, public search, and a public deployment. Its submission included a shared GitHub repository, code, a written response, and a live Loom demo of at most ten minutes. Confirm which details apply to AIE11 before relying on them.
+- Complete [Getting to Concreteness](https://358c7hxkilu.typeform.com/to/TOttSNtf) from [Session 9](https://maven.com/aimakerspace/ai-eng-bootcamp/11/home) before you write anything else.
+- What is the user's job title, and which part of their job are you automating or augmenting?
+- Be specific. "Knowledge workers" is not a user. "Second-year associates at a mid-size law firm doing first-pass contract review" is.
 
-Use this checklist for a peer review. Add any requirements from the current brief.
+**Required**
 
-- [ ] I can explain the user, current workflow, constraints, and measurable goal.
-- [ ] My diagrams match the working application, and I can explain each major choice.
-- [ ] I documented my data sources, permissions, chunking, and tool behavior.
-- [ ] A reviewer can run or access the prototype and try a representative request.
-- [ ] My test cases, evaluation instructions, baseline, comparisons, and conclusions are easy to find.
-- [ ] I can show a failure, explain my decision, and name the next test.
-- [ ] My project README points to the relevant code, written evidence, and demo. I tested access and removed secrets and private data.
-- [ ] I checked the AIE11 brief for required artifacts, due date, time zone, and submission channel.
+1. **Problem statement.** One sentence. Do not mention or imply a solution.
+2. **Why it's a problem.** 1–2 paragraphs covering:
+   - Who has the problem (job title, team, industry)?
+   - What are they trying to get done?
+   - How do they handle it today?
+   - Why isn't that good enough?
+3. **Current-state workflow diagram.** Show:
+   - The sequence of steps the user takes
+   - The tools, systems, and documents they interact with
+   - Where the workflow is slow, repetitive, or error-prone
+4. **Success criteria.** Define what "this worked" means *before* you build:
+   - *Quality bar:* minimum acceptable performance on your evals ([Task 5](#task-5))
+   - *Constraints:* latency, cost per task, data sensitivity, and where a human must stay in the loop
+5. **Evaluation seed set.** At least **15 realistic questions, tasks, or input —> expected-output pairs** your user would bring to the system. Include edge cases and a few requests your system *should* refuse or escalate.
+
+**Optional**
+
+- **Real-world validation.** Summarize conversations with people who actually have this problem (or a credible proxy, such as someone who manages, trains, or hires for the role). Who were they, what surprised you, and what did you change as a result? Anonymize as needed.
+- **Business metric.** Quantify the pain (hours per week, error rate, cost, delay) and define a business metric your solution should move.
+
+---
+
+<a id="task-2"></a>
+
+## Task 2: 🧠 Design — The Agent Harness
+
+There are many ways to solve the problem you've defined. Choose one, and articulate it in terms of the **agent harness**: everything around the model that turns it into an agent.
+
+The model is only one component. The harness decides what the model sees, what it can do, what it remembers, and when it stops. That's where most of the engineering actually happens, and where most of the failures come from.
+
+Start with the simplest harness that could work. Does this actually require an agent loop, or would a predefined workflow do the job? Often the answer is some of each. Knowing where the line is matters.
+
+**Hints**
+
+- If you want some background reading, LangChain on [Workflows vs. Agents](https://www.langchain.com/blog/how-to-think-about-agent-frameworks#:~:text=Workflows%20vs%20Agents) and Anthropic on [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) are both worth a look.
+- Look back at [Sessions 3 and 6](https://maven.com/aimakerspace/ai-eng-bootcamp/11/home). What did the harness give you in LangChain? What did Deep Agents add on top?
+
+**Required**
+
+NOTE:  This task is a planning task before writing the day zero application, which is Task 4.
+
+1. **Your solution in one sentence.**
+2. **Workflow vs. agent.** 2–4 sentences. Which parts of your problem need the reasoning capabilities that an agent harness provides, which parts are a fixed workflow, and why?
+3. **Harness specification.** For each component below, describe what you chose and why, in 1–3 sentences:
+   - *Model(s):* which LLM does which job, and how you access it (provider API directly, or through an LLM gateway)
+   - *Harness framework:* LangChain, LangGraph, Deep Agents, or something else, and why that level of abstraction
+   - *Instructions:* what your system prompt tells the agent to do, and not do
+   - *Tools:* each tool, what it does, why the agent needs it, and how it's exposed (native tool or MCP server)
+   - *Context management:* what goes into the context window on each turn, what stays out, and how you keep it from growing without bound (compaction, summarization, subagent isolation, etc.)
+   - *Memory:* what's kept short-term vs. long-term, and when it's written (hot path or background)
+   - *Control flow:* how the loop runs and when it stops, and whether it plans, delegates to subagents, or both
+   - *Human-in-the-loop:* where a person reviews, approves, or overrides
+4. **Agent workflow diagram** showing how the harness handles one request from end to end, plus 1–2 paragraphs walking through it. Include:
+   - The user's input
+   - The agent's reasoning and decision points
+   - When it retrieves information (RAG and/or agentic search)
+   - Which tools it calls, and why
+   - Where subagents or delegation come in, if at all
+   - What it reads from and writes to memory
+   - The final output
+   - Any human review or approval steps
+5. **Infrastructure diagram** showing the rest of the stack around the harness, with one sentence on why you made the specific tool decision, and what other options you considered:
+   - Embedding model
+   - Vector database
+   - Observability and tracing
+   - Evaluation framework
+   - User interface
+   - Deployment target
+   - Any other components you need
+6. **Core requirements.** Your design includes a memory component, and your application will run in a browser on both phone and laptop.
+
+**Optional**
+
+- **LLM gateway.** Route your model calls through an LLM gateway.
+- **MCP server.** Expose at least one of your tools or data sources as an MCP server.
+
+---
+
+<a id="task-3"></a>
+
+## Task 3: 🗂️ Data — Context & Data Strategy
+
+At a minimum, your application needs two kinds of context:
+
+- **Your own data**, indexed for retrieval (RAG, an LLM Wiki, or both)
+- **Live, public data** via an agentic search tool (e.g., [Tavily](https://tavily.com/)) or another external API
+
+In our experience, getting the right data to agents is one of the hardest parts of any real deployment. Treat it seriously here, even if you're working with public or sample data.
+
+**Hints**
+
+- What would your user actually ask? Write those questions down. They belong in your eval set.
+
+**Required**
+
+1. **Data sources.** Describe your data and your external API or tool, the role each plays, and how they interact during a single request. When does the agent reach for one over the other?
+2. **Chunking and indexing strategy.** What's your default chunking approach, and why does it fit *this* data? If you're using an LLM Wiki or other structured knowledge layer, explain how it's organized and maintained.
+3. **Data governance.** 3–5 bullets. Is there PII or sensitive data? Who should be able to see what? What would need to change before this ran on a real customer's data?
+
+**Optional**
+
+- *None for this task.*
+
+---
+
+<a id="task-4"></a>
+
+## Task 4: 🏗️ Build — End-to-End Agentic Prototype
+
+Now build it (your initial day zero prototype), trace it, and ship it to a public endpoint.
+
+Your v0 doesn't need to be polished. It needs to work end to end.  You will use this application for subsequent tasks.
+
+**Hints**
+
+- Apply the AI-assisted engineering practices from [Week 1](https://maven.com/aimakerspace/ai-eng-bootcamp/11/home). Your repo should be as easy for a coding agent to work in as it is for a human.
+
+**Required**
+
+1. **An end-to-end agentic RAG prototype** on a production-grade stack with commercial off-the-shelf model(s), including memory and at least one external tool.
+2. **A public deployment** (e.g., [Vercel](https://vercel.com/), [Render](https://render.com/), [FastAPI Cloud](https://fastapicloud.com/)) that works on phone and laptop.
+3. **Tracing enabled** (e.g., LangSmith). Include a link or screenshot of a representative trace showing retrieval, tool calls, and memory.
+4. **An agent-ready repo:**
+   - A `README.md` that gets a human running the project in under 10 minutes
+   - An `AGENTS.md` (or `CLAUDE.md`) describing architecture, commands, and conventions for coding agents
+   - No secrets in the repo (provide a `.env.example`)
+
+**Optional**
+
+- *None for this task.*
+
+---
+
+<a id="task-5"></a>
+
+## Task 5: 📊 Evaluate — Error Analysis & Evals
+
+This is the step people most want to skip. It's also the one that separates prototypes that get buy-in and ultimately become production systems from the ones that don't.
+
+Don't start with metrics. Start by looking at your data. Read the traces, name the failures, and *then* automate the checks. Generic metrics tell you that something is wrong. Error analysis tells you what is wrong and what to fix next.
+
+**Required**
+
+1. **Test dataset.** Combine your [Task 1](#task-1) seed set with synthetic data (e.g., [DeepEval Synthesizer](https://deepeval.com/docs/synthetic-data-generation-introduction)). Aim for **at least 30 examples**, and describe how you generated and reviewed them.
+2. **Error analysis.** Run your application on the dataset and read at least **20 full traces**. Then:
+   - Write a short note on what went wrong in each failing trace
+   - Group those notes into a **failure taxonomy** of 2–5 named failure modes
+   - Report how often each one occurs
+3. **Evaluation harness** covering three levels:
+   - *Retrieval:* Are we finding the right context? (e.g., contextual precision and recall)
+   - *Agent behavior:* Did it choose the right tools and take a reasonable path? (tool-use and trajectory checks)
+   - *End-to-end:* Is the final answer correct, grounded, and useful? (e.g., faithfulness, answer relevancy, task completion)
+
+   Plus **at least one custom eval targeting a failure mode from your taxonomy.** Use [DeepEval](https://deepeval.com/), LLM-as-a-judge, code-based checks, or a combination.
+4. **Judge validation.** If you use an LLM-as-a-judge, hand-label at least 15 examples and report how often the judge agrees with you. A judge you haven't checked is a judge you shouldn't trust.
+5. **Cost, latency, and refusals.** Report average latency, cost per request, and refusal rate, along with the scores from your evals.
+6. **Conclusions.** How does your application perform against the quality bar from [Task 1](#task-1)? What are its biggest weaknesses?
+
+**Optional**
+
+- **Latency breakdown.** Break down the trace for each request to your application. How much time is spent in retrieval, during generation, and running into guardrails? Where else is latency adding up in your harness?
+- **Core metrics.** Is there a single eval, or a subset of evals, that will form the basis of your evaluation harness? A production harness is generally built around P95 latency, cost per 1k requests, refusal rate, and eval score.
+
+  If you take this on, define each metric for your application and report them together as a single scorecard, run against the same test dataset:
+
+  | Metric | What it measures | How to calculate it |
+  |---|---|---|
+  | **P95 latency** | How slow your application is for nearly every user, not just the typical one | Record end-to-end time for every request, from user input to final response. Sort them; P95 is the time that 95% of requests come in under. |
+  | **Cost per 1k requests** | What it would cost to run at scale | Add up every paid call in a request (LLM input and output tokens, embeddings, reranking, search API calls), average across your dataset, and multiply by 1,000. |
+  | **Refusal rate** | How often your application declines, escalates, or fails to give an answer | Count the requests where it refused or escalated, divided by total requests. Report it separately for requests that *should* be refused (from your [Task 1](#task-1) seed set) and those that shouldn't. |
+  | **Eval score** | Whether it does the job well | Pick the one eval (or small weighted set) that best reflects success for your user, such as task completion or your custom eval, and report the percentage of examples that pass. |
+
+  Then use the same scorecard for every version you compare in [Task 6](#task-6).
+
+---
+
+<a id="task-6"></a>
+
+## Task 6: 📈 Improve — Evidence-Driven Iteration
+
+Use your evaluation harness as hard evidence to make the application meaningfully better.
+
+The standard here is simple. Not "it feels better." Show the numbers.
+
+**Required**
+
+1. **Advanced retrieval.** Implement at least one technique from [Week 4](https://maven.com/aimakerspace/ai-eng-bootcamp/11/home) (e.g., hybrid search, reranking, GraphRAG). In 1–2 sentences, explain why you expect it to help with *your* failure modes.
+2. **One harness or context change** targeting a failure mode from your taxonomy. For example: rewriting prompts or tool descriptions, adding a planning step, delegating to a subagent, changing your memory write strategy, swapping a model, or adding a guardrail.
+3. **A before/after results table** comparing your baseline against each change across retrieval, agent, end-to-end, and custom metrics, plus cost and latency.
+4. **Regression check.** Did your improvements break anything that used to work? Which examples got worse, and why?
+
+**Optional**
+
+- **Automated evals.** Run your eval suite automatically (e.g., a GitHub Action or a single `make eval` command) so every change gets tested.
+
+---
+
+<a id="task-7"></a>
+
+## Task 7: 🚀 Hand Off — Production Readiness
+
+A real engagement isn't done when the demo works. It's done when the user can trust it, someone else can run it, and everyone knows what comes next.
+
+There are, of course, many issues that will remain at the prototype stage. The goal here is to know exactly what they are.
+
+**Required**
+
+1. **Guardrails and safety.** Describe at least two protections you've put in place and show that you tested them. Consider:
+   - Prompt injection, especially from web search results and uploaded documents
+   - Off-topic or out-of-scope requests (does it refuse or escalate?)
+   - Actions that should require human approval
+2. **Production readiness checklist.** For each item, where are you today, and what would it take to get to production?
+   - Observability and alerting
+   - Online evaluation or user feedback capture
+   - Failure handling (timeouts, tool errors, rate limits)
+   - Cost controls
+   - Data access and security
+3. **Next steps.** If you kept building after certification, what would you keep, what would you change, and why? Tie each decision to evidence from Tasks [5](#task-5) and [6](#task-6).
+
+**Optional**
+
+- **Stakeholder readout.** A one-page summary written for your user or their manager, not for engineers: the problem, what you built, results against your success criteria (and business metric, if you defined one), known limitations, and a recommendation to scale, iterate, or stop. Bonus street cred if you share it with a real user and report their reaction.
+
+---
+
+## Your Final Submission
+
+1.  Post a link to a public (or otherwise shared) **GitHub repo** containing:
+
+   
+   - **A written document** (your repo's `README.md` or a Word doc) addressing every deliverable in [Tasks 1–7](#how-the-challenge-is-structured)
+
+   - **All relevant code**, including your evaluation harness and `AGENTS.md`
+
+2.  Post a link to a public endpoint with your final application, able to run from a browser on a laptop or phone.
+
+3.  Post  **A Loom video of 10 minutes or less** with a live demo of your application
+
+Remember: each task must be completed fully to pass. Before you submit, check every numbered deliverable in every task against your written document.
+
+---
+
+## In Summary
+
+- Define a specific problem for a specific user, and decide what success looks like before you build.
+- Articulate the simplest agent harness that solves it, and be clear about where you need an agent.
+- Build it end to end on a production-grade stack and ship it to a public endpoint.
+- Evaluate it the right way: error analysis first, metrics second.
+- Improve it with evidence, not intuition.
+- Know exactly what it would take to put it in production.
+
+Do all of that, and you'll have done the core work of an AI Engineer. Go further and validate it with real users, and you'll have done the work of a Forward Deployed Engineer too.
+
+We can't wait to see what you build, ship, and share.
+
+Questions? Post them in the [questions channel on Maven](https://maven.com/aimakerspace/ai-eng-bootcamp/11/channel?channelId=68f5e42d-8612-4150-8984-a577d4c56ffc).
